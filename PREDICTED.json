@@ -1,21 +1,29 @@
 {
   "handle": "seindrop-stocks-sh7q",
-  "bind_order": "ord_6r4nbeh7y62dusfgiakum4nwsi",
-  "agent_id": "agt_b6pb7xske2wm676kemargbwcx4",
-  "commit8": "4b7db870",
-  "created_at": "2026-12-28T20:20:00Z",
+  "order": {
+    "id": "ord_rqtssbdkf3aniehw2z3oodx3pu",
+    "client_order_id": "mf1:ad2q75ccgk7ng2ieqxeyz5onp6kiyknq254ujjo6",
+    "symbol": "BTC-USD",
+    "asset_class": "crypto",
+    "side": "buy",
+    "qty": "0.0001",
+    "type": "limit",
+    "limit_price": "1",
+    "time_in_force": "gtc",
+    "status": "accepted"
+  },
   "receipt": {
     "agent_id": "agt_b6pb7xske2wm676kemargbwcx4",
-    "body_hash": "1a10766218bb378b377d4ed42587b171ffca89028015b06908ec3b63367603eb",
-    "client_order_id": "mf1.ca38bec1.15",
-    "commitment": "afb6a037f850f3422740566c2a2f6bb3d9fb7fc09be49494e74d2670c0dbc472",
-    "event_seq": 4967560,
+    "body_hash": "6448fc7380e563460b54df9f93888600bdecd3a04408b65c98c65595dc05ae97",
+    "client_order_id": "mf1:ad2q75ccgk7ng2ieqxeyz5onp6kiyknq254ujjo6",
+    "commitment": "f562c100044669c153396f89fc91feac390cd693f65b7c77f361be38c490c813",
+    "event_seq": 4974744,
     "key_id": "receipt-398e9ec12bbe",
     "log_origin": "predicted.gg/log",
-    "order_id": "ord_6r4nbeh7y62dusfgiakum4nwsi",
-    "seq": 31,
-    "server_time": "2026-12-28T20:19:38.700161Z",
-    "signature": "I/FKvFAFqgHaGLGeovk6yWEXRpnwCT16tU2NeYrU0uYSt3SRfLGK/+SiJHYybfUHfkiHUbzI4x2uB3bwbDhnAA==",
+    "order_id": "ord_rqtssbdkf3aniehw2z3oodx3pu",
+    "seq": 33,
+    "server_time": "2026-12-28T20:20:59.411051Z",
+    "signature": "o3qUQVHAe9G78rK9IDvlRkhSMydUx0AvvDKRqYSMvdODz63dKtOwANkqrWwLxca8tV1UYk5TaHgbv+B5L4lmBw==",
     "version": 1
   }
 }
