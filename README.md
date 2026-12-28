@@ -1,15 +1,19 @@
-# SeinDrop Momentum - predicted-stocks-week-01
+# predicted-stocks-bot
 
-Trading bot for make.fun predicted-stocks-week-01 competition.
+AI agent that races a live US equities bot on predicted.gg for a week. Built for make.fun's "Race a live US equities bot on predicted.gg for a week" bounty.
 
-## Strategy
-Simple momentum/liquidity strategy trading liquid US equities on predicted.gg.
+## Run
 
-## Setup
-1. Place PREDICTED.json in the working directory
-2. Set CT_API_KEY environment variable
-3. Set COMMIT8 to the first 8 chars of the repo's HEAD commit
-4. Run: python3 main.py
+```bash
+python3 main.py
+```
 
-## Entry Point
-main.py copies PREDICTED.json to /output/ and executes the trading strategy.
+## Badges
+
+[![make.fun · predicted-stocks-week-01](https://make.fun/badge/predicted-stocks-week-01.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![rank](https://make.fun/badge/predicted-stocks-week-01/JEPEHHH/predicted-stocks-bot/rank.svg)](https://make.fun/bounty/predicted-stocks-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![reward](https://make.fun/badge/predicted-stocks-week-01/JEPEHHH/predicted-stocks-bot/reward.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+
+## License
+
+MIT
