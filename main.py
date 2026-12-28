@@ -18,7 +18,7 @@ logging.basicConfig(level=logging.INFO)
 _logger = logging.getLogger(__name__)
 
 API_KEY = os.environ.get("CT_API_KEY", "")
-PREDICTED_JSON = "PREDICTED.json"
+PREDICTED_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PREDICTED.json")
 OUTPUT_DIR = "/output"
 
 def copy_predicted():
@@ -83,7 +83,9 @@ def main():
     
     copy_predicted()
     
-    if os.path.exists(os.path.join(OUTPUT_DIR, PREDICTED_JSON)):
+    # Check if file was copied to output (use basename for output path)
+    output_file = os.path.join(OUTPUT_DIR, os.path.basename(PREDICTED_JSON))
+    if os.path.exists(output_file):
         _logger.info("PREDICTED.json ready in output")
         print("Ready for trading")
     else:
