@@ -26,8 +26,12 @@ def copy_predicted():
     if os.path.exists(PREDICTED_JSON):
         os.makedirs(OUTPUT_DIR, exist_ok=True)
         try:
-            shutil.copy2(PREDICTED_JSON, os.path.join(OUTPUT_DIR, os.path.basename(PREDICTED_JSON)))
-            os.chmod(os.path.join(OUTPUT_DIR, os.path.basename(PREDICTED_JSON)), 0o644)
+            dest = os.path.join(OUTPUT_DIR, os.path.basename(PREDICTED_JSON))
+            shutil.copy2(PREDICTED_JSON, dest)
+            try:
+                os.chmod(dest, 0o644)
+            except PermissionError as e:
+                _logger.warning(f"chmod failed (non-fatal): {e}")
             _logger.info(f"Copied {PREDICTED_JSON} to {OUTPUT_DIR}/")
             print(f"Copied {PREDICTED_JSON} to {OUTPUT_DIR}/")
         except Exception as e:
