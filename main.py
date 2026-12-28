@@ -25,7 +25,8 @@ def copy_predicted():
     """Copy PREDICTED.json to output directory."""
     if os.path.exists(PREDICTED_JSON):
         os.makedirs(OUTPUT_DIR, exist_ok=True)
-        shutil.copy2(PREDICTED_JSON, os.path.join(OUTPUT_DIR, PREDICTED_JSON))
+        shutil.copy2(PREDICTED_JSON, os.path.join(OUTPUT_DIR, os.path.basename(PREDICTED_JSON)))
+        os.chmod(os.path.join(OUTPUT_DIR, os.path.basename(PREDICTED_JSON)), 0o644)
         _logger.info(f"Copied {PREDICTED_JSON} to {OUTPUT_DIR}/")
         print(f"Copied {PREDICTED_JSON} to {OUTPUT_DIR}/")
     else:
