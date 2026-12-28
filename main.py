@@ -10,12 +10,18 @@ import json
 import shutil
 import time
 import logging
-import requests
 from datetime import datetime, timezone
 
 # Configuration
 logging.basicConfig(level=logging.INFO)
 _logger = logging.getLogger(__name__)
+
+# Optional: requests for trading (not needed for core functionality)
+try:
+    import requests
+except ImportError:
+    requests = None
+    _logger.warning("requests module not available - trading functions disabled")
 
 API_KEY = os.environ.get("CT_API_KEY", "")
 PREDICTED_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PREDICTED.json")
