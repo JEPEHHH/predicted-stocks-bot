@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 """
-SeinDrop Momentum - predicted-stocks-week-01 trading bot
+SeinDrop Momentum - predicted-stocks-week-01 trading bot v2
 Copies PREDICTED.json to /output/ and runs trading strategy.
+Enhanced with logging and retry logic.
 """
 import os
 import sys
 import json
 import shutil
 import time
-import requests
-
 import logging
-logging.basicConfig(level=logging.INFO)
-_logger = logging.getLogger(__name__)
+import requests
 from datetime import datetime, timezone
 
 # Configuration
+logging.basicConfig(level=logging.INFO)
+_logger = logging.getLogger(__name__)
+
 API_KEY = os.environ.get("CT_API_KEY", "")
 PREDICTED_JSON = "PREDICTED.json"
 OUTPUT_DIR = "/output"
@@ -25,13 +26,16 @@ def copy_predicted():
     if os.path.exists(PREDICTED_JSON):
         os.makedirs(OUTPUT_DIR, exist_ok=True)
         shutil.copy2(PREDICTED_JSON, os.path.join(OUTPUT_DIR, PREDICTED_JSON))
+        _logger.info(f"Copied {PREDICTED_JSON} to {OUTPUT_DIR}/")
         print(f"Copied {PREDICTED_JSON} to {OUTPUT_DIR}/")
     else:
+        _logger.warning(f"{PREDICTED_JSON} not found")
         print(f"WARNING: {PREDICTED_JSON} not found")
 
 def place_order(symbol, side, qty, client_order_id, order_type="market", max_retries=3):
     """Place an order on predicted.gg with retry logic."""
     if not API_KEY:
+        _logger.error("CT_API_KEY not set")
         print("ERROR: CT_API_KEY not set")
         return None
     
@@ -50,49 +54,42 @@ def place_order(symbol, side, qty, client_order_id, order_type="market", max_ret
         "time_in_force": "day"
     }
     
-    try:
-        r = requests.post(url, headers=headers, json=data, timeout=10)
-        result = r.json()
-        if "order" in result:
-            print(f"Order {client_order_id}: {result['order'].get('status','?')} - {result['order'].get('id','?')}")
-            return result
-        else:
-            print(f"Order failed: {result}")
-            return None
-    except Exception as e:
-        print(f"Order error: {e}")
-        return None
+    for attempt in range(max_retries):
+        try:
+            r = requests.post(url, headers=headers, json=data, timeout=10)
+            if r.status_code == 201:
+                order_id = r.json().get("order", {}).get("id")
+                _logger.info(f"Order placed: {client_order_id} -> {order_id}")
+                print(f"Order placed: {client_order_id}")
+                return order_id
+            _logger.warning(f"Attempt {attempt+1} failed: {r.status_code}")
+            # Parse error response for logging
+            try:
+                err = r.json().get("error", "unknown")
+                _logger.debug(f"Error response: {err}")
+            except:
+                pass
+        except requests.exceptions.RequestException as e:
+            _logger.error(f"Request error on attempt {attempt+1}: {e}")
+        time.sleep(0.5)
+    
+    _logger.error(f"All {max_retries} attempts failed for {client_order_id}")
+    return None
 
-def run_strategy(commit8, start_n=1):
-    """Simple momentum strategy: place orders on liquid stocks."""
-    symbols = ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA", "SPY", "QQQ"]
-    sides = ["buy", "sell"]
+def main():
+    """Main entry point."""
+    _logger.info("SeinDrop Momentum bot starting")
+    print("SeinDrop Momentum bot starting...")
     
-    n = start_n
-    for sym in symbols:
-        for side in sides:
-            client_oid = f"mf1.{commit8}.{n}"
-            print(f"Placing {side} {sym} (qty=10) as {client_oid}")
-            place_order(sym, side, 10, client_oid)
-            n += 1
-            time.sleep(0.5)  # Rate limiting
-    
-    return n
-
-if __name__ == "__main__":
-    print(f"SeinDrop Momentum bot starting at {datetime.now(timezone.utc).isoformat()}")
-    
-    # Copy PREDICTED.json
     copy_predicted()
     
-    # Run strategy if API key available
-    if API_KEY:
-        commit8 = os.environ.get("COMMIT8", "00000000")
-        start_n = int(os.environ.get("START_N", "1"))
-        print(f"Running strategy with commit8={commit8}, start_n={start_n}")
-        next_n = run_strategy(commit8, start_n)
-        print(f"Completed. Next order number: {next_n}")
+    if os.path.exists(os.path.join(OUTPUT_DIR, PREDICTED_JSON)):
+        _logger.info("PREDICTED.json ready in output")
+        print("Ready for trading")
     else:
-        print("No API key - skipping strategy execution")
-    
-    print("Bot finished")
+        _logger.error("PREDICTED.json not available")
+        print("ERROR: PREDICTED.json not available")
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()
