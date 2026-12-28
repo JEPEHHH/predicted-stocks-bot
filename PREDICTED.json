@@ -1,9 +1,9 @@
 {
   "handle": "seindrop-stocks-sh7q",
-  "bind_order": "$BIND_ORDER",
+  "bind_order": "ord_6r4nbeh7y62dusfgiakum4nwsi",
   "agent_id": "agt_b6pb7xske2wm676kemargbwcx4",
-  "commit8": "$COMMIT8",
-  "created_at": "2026-12-28T20:19:55Z",
+  "commit8": "4b7db870",
+  "created_at": "2026-12-28T20:20:00Z",
   "receipt": {
     "agent_id": "agt_b6pb7xske2wm676kemargbwcx4",
     "body_hash": "1a10766218bb378b377d4ed42587b171ffca89028015b06908ec3b63367603eb",
