@@ -9,6 +9,10 @@ import json
 import shutil
 import time
 import requests
+
+import logging
+logging.basicConfig(level=logging.INFO)
+_logger = logging.getLogger(__name__)
 from datetime import datetime, timezone
 
 # Configuration
@@ -25,8 +29,8 @@ def copy_predicted():
     else:
         print(f"WARNING: {PREDICTED_JSON} not found")
 
-def place_order(symbol, side, qty, client_order_id, order_type="market"):
-    """Place an order on predicted.gg."""
+def place_order(symbol, side, qty, client_order_id, order_type="market", max_retries=3):
+    """Place an order on predicted.gg with retry logic."""
     if not API_KEY:
         print("ERROR: CT_API_KEY not set")
         return None
